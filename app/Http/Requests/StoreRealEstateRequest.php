@@ -1,0 +1,37 @@
+<?php
+
+namespace App\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class StoreRealEstateRequest extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     */
+    public function authorize(): bool
+    {
+        return false;
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     */
+    public function rules(): array
+    {
+        return [
+            'name'=>'required|string|max:128',
+            'real_state_type'=>'required|in:house,department,land,commercial_ground',
+            'street'=>'required|max:128',
+            'external_number'=>'required|max:12|regex:/^[A-Za-z0-9\-]+$/',
+            'internal_number'=>'required_if:real_state_type,department,commercial_ground',
+            'neighborhood'=>'required|max:128',
+            'city'=>'required|max:64',
+            'country'=>'required|size:2',
+            'rooms'=>'required|integer',
+            'bathrooms'=>'required|numeric',
+        ];
+    }
+}
